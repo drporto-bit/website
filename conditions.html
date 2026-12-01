@@ -285,7 +285,9 @@ ul.content-list li strong { display: block; margin-bottom: 0.15rem; }
 @media (max-width: 900px) {
   /* credentials strip: was a hidden-scrollbar overflow, so the last two creds were unreachable */
   .cred-strip-inner { overflow-x: visible; padding: 1.1rem 1.5rem; }
-  .cred-list { flex-wrap: wrap; justify-content: center; white-space: normal; row-gap: 0.35rem; }
+  /* the ul is a flex item: without flex:1 it shrink-wraps to its widest line
+     and sits against the left padding edge instead of centering */
+  .cred-list { flex: 1; flex-wrap: wrap; justify-content: center; white-space: normal; row-gap: 0.35rem; }
   .cred-list li { white-space: normal; }
   .cred-list li + li::before { margin: 0 0.75rem; }
 }
