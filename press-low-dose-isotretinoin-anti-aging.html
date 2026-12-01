@@ -222,6 +222,50 @@ ul.content-list li strong { display: block; margin-bottom: 0.15rem; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ===== TOUCH TARGETS & MOBILE (WCAG 2.5.8) ===== */
+/* icon-only social links had 17-18px hit areas; give them a real 44px target */
+.nav-social a, .footer-inner > div > a { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+.nav-social { gap: 0 !important; }
+.footer-inner > div { gap: 0 !important; }
+
+/* wordmark and back links were 20px tall */
+.nav-logo, .footer-logo, .nav-back { display: inline-flex; align-items: center; min-height: 44px; }
+.skip-link { padding: 13px 18px; }
+
+@media (max-width: 900px) {
+  /* credentials strip: was a hidden-scrollbar overflow, so the last two creds were unreachable */
+  .cred-strip-inner { overflow-x: visible; padding: 1.1rem 1.5rem; }
+  .cred-list { flex-wrap: wrap; justify-content: center; white-space: normal; row-gap: 0.35rem; }
+  .cred-list li { white-space: normal; }
+  .cred-list li + li::before { margin: 0 0.75rem; }
+}
+@media (max-width: 620px) {
+  /* one credential per line reads better than wrapped dot separators */
+  .cred-list { flex-direction: column; align-items: center; text-align: center; row-gap: 0.45rem; }
+  .cred-list li + li::before { display: none; }
+
+  /* service-card CTAs were 19px tall */
+  .service-link { min-height: 44px; }
+
+  /* footer nav links were 15px tall */
+  .footer-links { column-gap: 1.5rem; row-gap: 0; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+
+  /* state and condition pills were 31px tall */
+  .state-pill, .cond-pill { display: inline-flex; align-items: center; min-height: 40px; }
+}
+
+/* inline byline link: vertical padding grows the hit area without moving the line box */
+.byline a { padding: 11px 0; }
+
+/* every social link, wherever it appears */
+a[aria-label*="Porto on"] { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* narrow phones: nav was overflowing once social icons got real targets */
+@media (max-width: 400px) {
+  .nav-inner { padding: 0 1.1rem; gap: 0.4rem; }
+}
 </style>
 <style>
 .post-body h2 { font-family: var(--serif); font-size: 26px; font-weight: 400; color: var(--ink); margin: 2.75rem 0 0.9rem; line-height: 1.2; }
