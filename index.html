@@ -557,6 +557,60 @@ a.cond-link:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(196,160,11
   html { scroll-behavior: auto; }
 }
 
+
+/* ===== HOW IT WORKS ===== */
+.how-section { background: var(--cream-dark); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
+.how-grid { display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 4.5rem; align-items: center; padding: 7rem 0; }
+.how-copy .section-heading { margin-bottom: 2.25rem; }
+.how-copy .section-heading em { font-style: italic; }
+
+.how-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.how-step { display: flex; align-items: flex-start; gap: 1.1rem; background: var(--cream); border: 0.5px solid var(--border); border-radius: 14px; padding: 1.15rem 1.5rem; }
+.how-n { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: #E7DAC7; color: var(--ink); font-family: var(--serif); font-size: 17px; font-weight: 400; line-height: 1; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+.how-step-body { display: flex; flex-direction: column; gap: 0.2rem; }
+.how-step-body strong { font-family: var(--serif); font-size: 19px; font-weight: 400; color: var(--ink); line-height: 1.25; }
+.how-step-body span { font-size: 13.5px; font-weight: 300; color: var(--ink-mid); line-height: 1.65; }
+.how-foot { font-size: 13px; font-weight: 300; color: var(--ink-light); margin: 1.75rem 0 0; }
+.how-foot a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.how-foot a:hover { color: var(--ink); }
+
+/* phone mockup */
+.how-visual { display: flex; justify-content: center; }
+.phone { width: 100%; max-width: 300px; background: #121211; border-radius: 42px; padding: 9px; box-shadow: 0 0 0 1.5px #D9C3A0, 0 28px 56px -22px rgba(26,26,24,0.38); }
+.phone-screen { position: relative; background: #F9F4F1; border-radius: 34px; overflow: hidden; }
+.ph-status { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 11px 20px 5px; font-size: 11px; font-weight: 600; color: var(--ink); }
+.ph-island { position: absolute; left: 50%; transform: translateX(-50%); top: 6px; width: 70px; height: 19px; border-radius: 100px; background: #121211; }
+.ph-icons { display: inline-flex; gap: 4px; align-items: center; color: var(--ink); }
+.ph-head { display: flex; align-items: center; gap: 9px; padding: 9px 14px 11px; border-bottom: 0.5px solid rgba(26,26,24,0.10); color: var(--ink); }
+.ph-title { font-size: 13px; font-weight: 500; flex: 1; }
+.ph-body { padding: 14px 14px 0; display: flex; flex-direction: column; }
+.ph-bubble { font-size: 12px; line-height: 1.5; border-radius: 16px; padding: 9px 13px; margin: 0; }
+.ph-out { align-self: flex-end; max-width: 86%; background: #2E3C29; color: #FFFFFF; border-bottom-right-radius: 5px; }
+.ph-ticks { align-self: flex-end; color: #4F7A3C; font-size: 11px; line-height: 1; margin: 4px 3px 11px; letter-spacing: -2px; }
+.ph-video { position: relative; margin: 0 0 11px; border-radius: 14px; overflow: hidden; line-height: 0; }
+.ph-video img { width: 100%; height: auto; display: block; }
+.ph-badge { position: absolute; top: 8px; left: 8px; display: inline-flex; align-items: center; gap: 5px; background: rgba(20,20,18,0.74); color: #FFFFFF; font-size: 9.5px; font-weight: 500; line-height: 1; padding: 5px 9px; border-radius: 100px; }
+.ph-dot { width: 6px; height: 6px; border-radius: 50%; background: #E0493B; }
+.ph-dur { position: absolute; right: 8px; bottom: 8px; background: rgba(20,20,18,0.74); color: #FFFFFF; font-size: 9.5px; font-weight: 500; line-height: 1; padding: 5px 8px; border-radius: 7px; }
+.ph-from { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.ph-ava { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: center 14%; flex: 0 0 auto; }
+.ph-from span { font-size: 11px; font-weight: 500; color: var(--ink); }
+.ph-in { align-self: stretch; background: #FFFFFF; color: var(--ink-mid); border: 0.5px solid rgba(26,26,24,0.07); }
+.ph-input { margin-top: 13px; background: #FFFFFF; border: 0.5px solid rgba(26,26,24,0.12); border-radius: 100px; padding: 9px 14px; font-size: 11.5px; color: #A9A69F; }
+.ph-note { font-size: 8.5px; font-weight: 300; color: var(--ink-light); text-align: center; margin: 9px 0 13px; line-height: 1.45; }
+
+/* keep the phone readable as a shape when high contrast strips shadows */
+body.a11y-contrast .phone { border: 1px solid #FFFFFF !important; }
+body.a11y-contrast .phone-screen { border: 1px solid #FFFFFF !important; }
+
+@media (max-width: 900px) {
+  .how-grid { grid-template-columns: 1fr; gap: 3.5rem; padding: 5rem 0; }
+}
+@media (max-width: 620px) {
+  .how-step { padding: 1rem 1.15rem; gap: 0.9rem; }
+  .how-step-body strong { font-size: 17px; }
+  .how-n { width: 27px; height: 27px; font-size: 15px; }
+}
 </style>
 </head>
 <body>
@@ -687,6 +741,89 @@ a.cond-link:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(196,160,11
           <p class="service-desc">Curated, physician-formulated products hand-selected by Dr. Porto to complement your treatment plan and support lasting skin health.</p>
           <a href="https://regimenpro.com/account/register?practice=29805ca7-60d7-4f97-b243-d3e9016fd5c0" class="service-link" target="_blank" rel="noopener" aria-label="Shop now — physician skincare (opens in new tab)">Shop now</a>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="how-section" aria-labelledby="how-heading">
+    <div class="container">
+      <div class="how-grid">
+
+        <div class="how-copy">
+          <span class="section-eyebrow">How it works</span>
+          <h2 class="section-heading" id="how-heading">Care from Dr.&nbsp;Porto, <em>today.</em></h2>
+
+          <ol class="how-steps">
+            <li class="how-step">
+              <span class="how-n" aria-hidden="true">1</span>
+              <div class="how-step-body">
+                <strong>You text Dr. Porto</strong>
+                <span>Describe what is going on and send a few photos from your phone. No appointment, no waiting room.</span>
+              </div>
+            </li>
+            <li class="how-step">
+              <span class="how-n" aria-hidden="true">2</span>
+              <div class="how-step-body">
+                <strong>Dr. Porto replies</strong>
+                <span>A double board-certified dermatologist reviews your photos himself and sends back a diagnosis and a plan.</span>
+              </div>
+            </li>
+            <li class="how-step">
+              <span class="how-n" aria-hidden="true">3</span>
+              <div class="how-step-body">
+                <strong>Your plan, at your pharmacy</strong>
+                <span>Any prescriptions go straight to the pharmacy you already use, often the same day.</span>
+              </div>
+            </li>
+            <li class="how-step">
+              <span class="how-n" aria-hidden="true">4</span>
+              <div class="how-step-body">
+                <strong>Check-ins along the way</strong>
+                <span>Message again as your skin changes. Follow-up is part of the care, not a separate appointment.</span>
+              </div>
+            </li>
+          </ol>
+
+          <p class="how-foot">Start with a message &mdash; no appointment needed. <a href="https://futureclinic.com/chat?clinic=drporto&amp;origin=profile_primary_cta&amp;intent=start" target="_blank" rel="noopener" aria-label="Start a chat (opens in new tab)">Start a chat</a>.</p>
+        </div>
+
+        <div class="how-visual">
+          <div class="phone" role="img" aria-label="Example conversation on a phone. The patient writes, acne flare on my chin. Dr. Porto answers with a 42 second recorded video reply and a message: I reviewed your photos. This looks like inflammatory acne. I'll send a simple treatment plan and check in soon.">
+            <div class="phone-screen">
+              <div class="ph-status">
+                <span>9:41</span>
+                <span class="ph-island"></span>
+                <span class="ph-icons"><svg width="15" height="10" viewBox="0 0 15 10" fill="currentColor" aria-hidden="true"><rect x="0" y="7" width="2.6" height="3" rx="0.8"/><rect x="4.1" y="5" width="2.6" height="5" rx="0.8"/><rect x="8.2" y="2.6" width="2.6" height="7.4" rx="0.8"/><rect x="12.3" y="0" width="2.6" height="10" rx="0.8"/></svg><svg width="12" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14 0"/><path d="M8.5 16.1a6 6 0 0 1 7 0"/><path d="M12 20h.01"/></svg><svg width="18" height="10" viewBox="0 0 26 13" fill="none" aria-hidden="true"><rect x="0.6" y="0.6" width="21" height="11.8" rx="3.4" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.2"/><rect x="2.3" y="2.3" width="15" height="8.4" rx="2.1" fill="currentColor"/><path d="M23.4 4.6v3.8a2.6 2.6 0 0 0 0-3.8z" fill="currentColor" fill-opacity="0.45"/></svg></span>
+              </div>
+              <div class="ph-head">
+                <svg width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 1.5 1.5 6.5l5 5"/></svg>
+                <span class="ph-title">Dr. Porto</span>
+                <svg width="17" height="12" viewBox="0 0 24 17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1.5" width="15" height="14" rx="3.5"/><path d="m23 4.5-7 4 7 4z"/></svg>
+              </div>
+              <div class="ph-body">
+                <p class="ph-bubble ph-out">acne flare on my chin</p>
+                <span class="ph-ticks">&#10003;&#10003;</span>
+
+                <figure class="ph-video">
+                  <img src="/chat-reply-poster.webp" alt="" width="430" height="246" loading="lazy" decoding="async">
+                  <span class="ph-badge"><span class="ph-dot"></span>Recorded reply</span>
+                  <span class="ph-dur">0:42</span>
+                </figure>
+
+                <div class="ph-from">
+                  <img class="ph-ava" src="/Dennis.webp" alt="" width="26" height="26" loading="lazy" decoding="async">
+                  <span>Dr. Dennis Porto, MD</span>
+                </div>
+                <p class="ph-bubble ph-in">I reviewed your photos. This looks like inflammatory acne. I&rsquo;ll send a simple treatment plan and check in soon.</p>
+
+                <div class="ph-input">Type your message&hellip;</div>
+                <p class="ph-note">Medical recommendations come only from doctor responses.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </div>
   </section>
