@@ -1,15 +1,6 @@
 (()=>{
-const $=s=>document.querySelector(s),modal=$('#availability')
-if(modal){
-const select=$('#where'),answer=$('#answer'),eligible=$('#eligible')
-document.querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{modal.showModal();select.focus()})
-select.onchange=()=>{
-const name=select.selectedOptions[0].textContent,ok=select.value.startsWith('/virtual-')
-eligible.hidden=!ok
-answer.textContent=!select.value?'':ok?'Dr. Porto offers virtual visits in '+name+'.':'This location is outside the current service area. Please check back as more states are added.'
-if(ok)$('#local').href=select.value
-}
-select.onchange()
+const $=s=>document.querySelector(s)
+if($('.dock')){
 const dock=$('.dock'),intro=$('.intro .actions')||$('.quick')
 function position(){dock.classList.toggle('show',intro?intro.getBoundingClientRect().bottom<68:scrollY>230)}
 addEventListener('scroll',position,{passive:true});addEventListener('resize',position);position()
