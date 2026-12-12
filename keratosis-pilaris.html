@@ -349,7 +349,7 @@ a[aria-label*="Porto on"] { display: inline-flex; align-items: center; min-heigh
   .nav-inner { padding: 0 1.1rem; gap: 0.4rem; }
 }
 </style>
-<link rel="stylesheet" href="/nav.css"><link rel="stylesheet" href="/design.css"><script defer src="/menu.js"></script></head>
+<link rel="stylesheet" href="/nav.css"><link rel="stylesheet" href="/design.css"><script defer src="/menu.js"></script><link rel="stylesheet" href="/care.css"><script defer src="/care.js"></script></head>
 <body>
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -416,14 +416,14 @@ a[aria-label*="Porto on"] { display: inline-flex; align-items: center; min-heigh
     <span>Double board-certified dermatologist</span>
     <span aria-hidden="true">&middot;</span>
     <span>Last reviewed August 2026</span>
-  </div>
+  </div><div class="quick"><a class="visit" href="https://app.futureclinic.com/clinics/drporto/profile" target="_blank" rel="noopener">Start a $45 consult</a><button type="button" class="check" data-check>Check state availability</button></div>
 
-  <h2>What it is</h2>
+  <details class="topics"><summary>On this page</summary><a href="#topic-1">What it is</a><a href="#topic-2">The variants worth naming</a><a href="#topic-3">Treatment options</a><a href="#topic-4">Setting expectations honestly</a><a href="#topic-5">Start with a message, not a waiting room</a><a href="#topic-6">Frequently asked questions</a></details><h2 id="topic-1">What it is</h2>
   <p>Keratin, the structural protein of the outer skin, accumulates and plugs the opening of the hair follicle. Each plug forms a small firm bump, and where the surrounding skin is also inflamed, a ring of redness appears around it. Running a hand over the area feels like fine sandpaper, which is where the informal name chicken skin comes from.</p>
   <p>It shows up most often on the backs of the upper arms, the fronts of the thighs, the buttocks, and in children the cheeks. The tendency is inherited and frequently runs through families. It is closely associated with dry skin generally, with eczema, and with ichthyosis vulgaris, and it commonly appears in childhood, peaks during adolescence, and softens gradually through adulthood.</p>
   <p>Almost everyone notices it is worse in winter. Low humidity and indoor heating dry the skin, which thickens the plugging.</p>
 
-  <h2>The variants worth naming</h2>
+  <h2 id="topic-2">The variants worth naming</h2>
   <ul class="content-list">
     <li><strong>Keratosis pilaris alba</strong>The standard form. Rough skin-colored bumps without much redness.</li>
     <li><strong>Keratosis pilaris rubra</strong>The same bumps with pronounced surrounding redness. The texture and the redness respond to different treatments, which is worth knowing before concluding that treatment has failed.</li>
@@ -436,7 +436,7 @@ a[aria-label*="Porto on"] { display: inline-flex; align-items: center; min-heigh
     <p>The bumps feel like something that should come off, so the natural response is a physical scrub, a loofah, or a stiff brush. Mechanical abrasion does not remove a keratin plug seated within the follicle. What it does is inflame the surrounding skin, which increases the redness, and in darker skin tones can leave post-inflammatory pigmentation that outlasts the roughness by months. Chemical exfoliation dissolves the plug. Physical exfoliation just irritates the skin around it.</p>
   </div>
 
-  <h2>Treatment options</h2>
+  <h2 id="topic-3">Treatment options</h2>
 
   <h3>Keratolytics</h3>
   <p>These are the mainstay. Urea at ten to forty percent both dissolves keratin and holds water in the skin, which suits this condition particularly well. Ammonium lactate at twelve percent and other alpha hydroxy acids such as glycolic and lactic acid loosen the bonds between surface cells. Salicylic acid, being oil-soluble, penetrates into the follicle itself and is a good choice where plugging dominates.</p>
@@ -451,11 +451,11 @@ a[aria-label*="Porto on"] { display: inline-flex; align-items: center; min-heigh
   <h3>Supporting the barrier</h3>
   <p>Because keratosis pilaris sits on a foundation of dry skin, ordinary emollient care makes every other treatment work better. Moisturizing immediately after bathing, while skin is still damp, is a small habit that produces a disproportionate share of the benefit.</p>
 
-  <h2>Setting expectations honestly</h2>
+  <h2 id="topic-4">Setting expectations honestly</h2>
   <p>Keratosis pilaris cannot be cured, and any product promising to eliminate it permanently is overselling. What consistent treatment reliably achieves is markedly smoother skin and reduced redness, maintained as long as the routine continues. It also tends to improve on its own with age. For most people the practical goal is a simple routine that keeps it unobtrusive rather than an attempt to make it disappear.</p>
 
   <div class="cta-band">
-    <h2>Start with a message, not a waiting room</h2>
+    <h2 id="topic-5">Start with a message, not a waiting room</h2>
     <p>Send photos and a short history. Get a diagnosis and a treatment plan from a double board-certified dermatologist.</p>
     <div class="cta-row">
       <a href="https://futureclinic.com/chat?clinic=drporto&amp;origin=profile_primary_cta&amp;intent=start" class="btn-gold" target="_blank" rel="noopener" aria-label="Chat now (opens in new tab)"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>&nbsp;Chat now</a>
@@ -463,7 +463,7 @@ a[aria-label*="Porto on"] { display: inline-flex; align-items: center; min-heigh
     </div>
   </div>
 
-  <h2>Frequently asked questions</h2>
+  <h2 id="topic-6">Frequently asked questions</h2>
 
   <div class="faq-item">
     <p class="faq-q">Will keratosis pilaris go away on its own?</p>
@@ -526,5 +526,9 @@ a[aria-label*="Porto on"] { display: inline-flex; align-items: center; min-heigh
 </footer>
 
 <script src="/a11y.js" defer></script>
-</body>
+<dialog aria-labelledby="state-title" id="availability"><form method="dialog"><button aria-label="Close" class="dismiss">×</button></form>
+<span class="kicker">Virtual visits</span><h2 id="state-title">Is care available?</h2>
+<label for="where">Where will you be during your visit?</label>
+<select id="where"><option value="">Select a state</option><option value="other">Alabama</option><option value="other">Alaska</option><option value="other">Arizona</option><option value="other">Arkansas</option><option value="/virtual-dermatologist-california.html">California</option><option value="other">Colorado</option><option value="/virtual-dermatologist-connecticut.html">Connecticut</option><option value="other">Delaware</option><option value="other">District of Columbia</option><option value="other">Florida</option><option value="other">Georgia</option><option value="/virtual-dermatologist-hawaii.html">Hawaii</option><option value="other">Idaho</option><option value="other">Illinois</option><option value="other">Indiana</option><option value="other">Iowa</option><option value="other">Kansas</option><option value="other">Kentucky</option><option value="other">Louisiana</option><option value="other">Maine</option><option value="/virtual-dermatologist-maryland.html">Maryland</option><option value="/virtual-dermatologist-massachusetts.html">Massachusetts</option><option value="other">Michigan</option><option value="other">Minnesota</option><option value="other">Mississippi</option><option value="other">Missouri</option><option value="other">Montana</option><option value="other">Nebraska</option><option value="other">Nevada</option><option value="/virtual-dermatologist-new-hampshire.html">New Hampshire</option><option value="/virtual-dermatologist-new-jersey.html">New Jersey</option><option value="other">New Mexico</option><option value="/virtual-dermatologist-new-york.html">New York</option><option value="other">North Carolina</option><option value="other">North Dakota</option><option value="other">Ohio</option><option value="other">Oklahoma</option><option value="other">Oregon</option><option value="/virtual-dermatologist-pennsylvania.html">Pennsylvania</option><option value="other">Rhode Island</option><option value="other">South Carolina</option><option value="other">South Dakota</option><option value="other">Tennessee</option><option value="other">Texas</option><option value="other">Utah</option><option value="other">Vermont</option><option value="/virtual-dermatologist-virginia.html">Virginia</option><option value="other">Washington</option><option value="other">West Virginia</option><option value="other">Wisconsin</option><option value="other">Wyoming</option><option value="other">Other location</option></select>
+<div role="status" id="answer"></div><div id="eligible" hidden><a class="visit" href="https://app.futureclinic.com/clinics/drporto/profile" target="_blank" rel="noopener">Start a $45 consult</a><a id="local">View state details</a></div></dialog><div class="dock"><a class="visit" href="https://app.futureclinic.com/clinics/drporto/profile" target="_blank" rel="noopener">Start a $45 consult</a><button type="button" class="check" data-check aria-label="Check state availability">Check state</button></div></body>
 </html>
