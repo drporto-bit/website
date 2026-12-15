@@ -1,5 +1,5 @@
 /*!
- * skincare.md — accessibility control panel
+ * skincare.md: accessibility control panel
  * Injects the floating a11y widget on every page and persists the
  * visitor's preferences across pages via localStorage.
  *
