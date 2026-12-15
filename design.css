@@ -3,7 +3,7 @@ html{scroll-padding-top:var(--nav-h)}
 .site-nav{background:#fafaf6fa}
 .nav-inner,.spread,.container,.proof{max-width:1320px;margin:auto;padding-inline:5vw}
 .nav-logo,.footer-logo{display:inline-flex;align-items:center;font:normal 29px var(--serif);letter-spacing:-1.4px}
-.nav-logo svg{margin-right:9px;color:#34796c}
+.nav-logo svg{margin-right:9px;color:#285950}
 .nav-logo span{color:#37756b}
 .nav-social{order:1;gap:0!important}
 .nav-social a{width:40px;height:44px;align-items:center;justify-content:center}
