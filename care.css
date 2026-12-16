@@ -62,3 +62,8 @@ body.a11y-contrast .demo button[aria-pressed=true]{text-decoration:underline}
 .dock.show a.visit{width:100%;max-width:440px}
 @media(max-width:970px){.intro .actions{gap:3px 10px}.intro .actions a{font-size:.875rem}.intro .actions a:nth-child(-n+2){font-size:.9375rem;min-height:50px}}
 @media(max-width:370px){.intro .actions a:nth-child(-n+2){font-size:.875rem}}
+
+.intro .actions.one{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;max-width:none}
+.intro .actions.one a.visit{min-width:240px;padding:6px 34px}
+.intro .actions.one a:nth-child(2){border:0;min-height:44px;padding:6px 0;text-decoration:underline;font-size:1rem}
+@media(max-width:480px){.intro .actions.one{gap:8px 20px}.intro .actions.one a.visit{min-width:0;flex:1 1 auto;max-width:230px;padding:6px 22px}}
