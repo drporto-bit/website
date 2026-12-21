@@ -2,7 +2,14 @@
 const $=s=>document.querySelector(s)
 if($('.dock')){
 const dock=$('.dock'),intro=$('.intro .actions')||$('.quick')
-function position(){dock.classList.toggle('show',intro?intro.getBoundingClientRect().bottom<68:scrollY>230)}
+const text=document.createElement('p');text.className='dock-text'
+const ask=document.createElement('strong');ask.textContent=dock.dataset.ask||'Have a skin concern?'
+text.append(ask,' Dr. Porto, a double board-certified dermatologist, reviews your photos online and sends a plan.')
+const close=document.createElement('button');close.type='button';close.className='dock-close';close.setAttribute('aria-label','Hide consult bar');close.textContent='\u00d7'
+dock.prepend(text);dock.append(close)
+let off=false;try{off=sessionStorage.getItem('dockOff')==='1'}catch(e){}
+close.onclick=()=>{off=true;try{sessionStorage.setItem('dockOff','1')}catch(e){}position()}
+function position(){const on=!off&&(intro?intro.getBoundingClientRect().bottom<68:scrollY>230);dock.classList.toggle('show',on);document.body.classList.toggle('dock-on',on)}
 addEventListener('scroll',position,{passive:true});addEventListener('resize',position);position()
 }
 if($('.demo')){

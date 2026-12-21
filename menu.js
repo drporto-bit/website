@@ -1,5 +1,5 @@
 /* Consult and chat click tracking (GA4) */
-document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="futureclinic.com"]'):null;if(!a||typeof gtag!=='function')return;var chat=/\/chat/.test(a.href);gtag('event','generate_lead',{cta_type:chat?'chat':'consult',link_url:a.href,link_text:(a.innerText||'').trim().slice(0,60),page_path:location.pathname});},true);
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href*="futureclinic.com"]'):null;if(!a||typeof gtag!=='function')return;var chat=/\/chat/.test(a.href);gtag('event','generate_lead',{cta_type:chat?'chat':'consult',link_url:a.href,link_text:(a.innerText||'').trim().slice(0,60),page_path:location.pathname,cta_location:a.closest('.dock')?'sticky_bar':a.closest('.quick,.intro')?'top':'other'});},true);
 function toggleMobileNav(btn) {
   var nav = document.getElementById('mobile-nav');
   var open = nav.classList.toggle('open');
