@@ -101,3 +101,23 @@ details.how-step-body>span{display:block;margin-top:6px}
 .later .sample-tip.ph-after{display:block;align-self:flex-end;width:74%;margin:0 0 8px;padding:0;background:none;border-radius:0}
 .waiting .sample-tip.ph-after{display:none}
 @media(prefers-reduced-motion:no-preference){.later .sample-tip.ph-after{animation:appear .24s ease-out}}
+
+/* hero notification overlay */
+.spread figure{overflow:visible}
+.spread .hero-photo{border-radius:inherit}
+.spread figcaption{border-bottom-left-radius:inherit;border-bottom-right-radius:inherit}
+.hero-notes{position:absolute;z-index:2;left:max(-64px,-4.5vw);top:41%;width:258px;display:grid;gap:9px;pointer-events:none}
+.hn{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:10px 13px 11px 10px;border-radius:18px;background:rgba(250,250,248,.86);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:0 14px 32px -12px rgba(9,41,34,.5),0 0 0 .5px rgba(9,41,34,.08);font:400 12.5px/1.35 var(--sans);color:#1d2b27;text-align:left}
+.hn-icon{width:34px;height:34px;border-radius:9px;background:#12443c;color:#fff;display:grid;place-items:center}
+.hn-icon svg{width:21px;height:21px}
+.hn-text{display:block;min-width:0}
+.hn-top{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.02em;color:#6a7672;margin-bottom:1px}
+.hn b{display:block;font-weight:600;font-size:13px;color:#13201d}
+.hn-2{margin-left:22px;width:calc(100% - 22px)}
+@media(prefers-reduced-motion:no-preference){
+.hn{opacity:0;animation:hnIn .55s cubic-bezier(.2,.9,.3,1.2) forwards}
+.hn-1{animation-delay:.7s}.hn-2{animation-delay:1.9s}
+@keyframes hnIn{from{opacity:0;transform:translateY(12px) scale(.94)}to{opacity:1;transform:none}}}
+body.a11y-contrast .hn{background:#fff;border:1px solid #000}
+@media(max-width:1000px) and (min-width:761px){.hero-notes{top:61%}.hn-2{display:none}}
+@media(max-width:760px){.spread figure{margin-top:46px}.hero-notes{left:auto;right:10px;top:0;transform:translateY(-34%);width:min(262px,76%)}.hn-2{display:none}}
