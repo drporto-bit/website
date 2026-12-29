@@ -18,9 +18,9 @@ const first=out.textContent,original=reply.textContent,desc=phone.ariaLabel
 box.hidden=false
 function show(i){
 buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
-box.querySelector('p').textContent=['Send a description and photos of your concern.','Dr. Porto reviews your photos and records a reply.','Your diagnosis, prescription and follow-up arrive in the app. Prescriptions go to your pharmacy.','Check in with Dr. Porto as your skin changes.'][i]
-out.textContent=i===3?'My skin is improving. Can I send an updated photo?':first
-reply.textContent=i===3?'Yes, please send a photo and let me know how the routine is going.':i===2?'Here\u2019s your plan. I\u2019ll check in soon.':original
+box.querySelector('p').textContent=['Send a description and photos of your concern.','Dr. Porto reviews your photos and records a reply.','Your diagnosis, prescription and follow-up arrive in the app. Prescriptions go to your pharmacy.','Dr. Porto compares your photos over time and adjusts your treatment as needed.'][i]
+out.textContent=i===3?'Six weeks in and my skin is clearing up. Here\u2019s a new photo.':first
+reply.textContent=i===3?'Great progress. I\u2019ll compare this with your first photos and consider adjusting your tretinoin dose.':i===2?'Here\u2019s your plan. I\u2019ll check in soon.':original
 phone.classList.toggle('waiting',i===0);phone.classList.toggle('plan',i===2);phone.classList.toggle('later',i===3)
 phone.setAttribute('aria-label',i===1?desc:i===2?'Example conversation. Dr. Porto sends a plan: diagnosis, inflammatory acne. Prescription, tretinoin 0.025% cream, sent to the pharmacy. Follow-up in 6 weeks.':'Example conversation. '+out.textContent+(i===0?' The patient also sends a selfie pointing to a spot on her chin. Dr. Porto is typing a reply.':'')+(i===3?' '+reply.textContent:''))
 }
