@@ -22,7 +22,7 @@ box.querySelector('p').textContent=['Send a description and photos of your conce
 out.textContent=i===3?'My skin is improving. Can I send an updated photo?':first
 reply.textContent=i===3?'Yes, please send a photo and let me know how the routine is going.':i===2?'Here\u2019s your plan. I\u2019ll check in soon.':original
 phone.classList.toggle('waiting',i===0);phone.classList.toggle('plan',i===2);phone.classList.toggle('later',i===3)
-phone.setAttribute('aria-label',i===1?desc:i===2?'Example conversation. Dr. Porto sends a plan: diagnosis, inflammatory acne. Prescription, tretinoin 0.025% cream, sent to the pharmacy. Follow-up in 6 weeks.':'Example conversation. '+out.textContent+(i===0?' The patient also sends a selfie pointing to a spot on her chin.':'')+(i===3?' '+reply.textContent:''))
+phone.setAttribute('aria-label',i===1?desc:i===2?'Example conversation. Dr. Porto sends a plan: diagnosis, inflammatory acne. Prescription, tretinoin 0.025% cream, sent to the pharmacy. Follow-up in 6 weeks.':'Example conversation. '+out.textContent+(i===0?' The patient also sends a selfie pointing to a spot on her chin. Dr. Porto is typing a reply.':'')+(i===3?' '+reply.textContent:''))
 }
 buttons.forEach((b,i)=>b.onclick=()=>show(i));show(1)
 }
