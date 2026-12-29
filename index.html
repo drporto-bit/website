@@ -600,6 +600,15 @@ a.cond-link:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(196,160,11
 .ph-ava { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; object-position: center 14%; flex: 0 0 auto; }
 .ph-from span { font-size: 11px; font-weight: 500; color: var(--ink); }
 .ph-in { align-self: stretch; background: #FFFFFF; color: var(--ink-mid); border: 0.5px solid rgba(26,26,24,0.07); }
+.ph-cards { display: flex; gap: 8px; overflow-x: auto; margin: 10px -14px 0; padding: 0 14px 2px; scrollbar-width: none; scroll-snap-type: x mandatory; }
+.ph-cards::-webkit-scrollbar { display: none; }
+.ph-card { flex: 0 0 108px; background: #FFFFFF; border: 0.5px solid rgba(26,26,24,0.10); border-radius: 16px; padding: 6px 6px 10px; scroll-snap-align: start; }
+.ph-art { height: 70px; border-radius: 11px; display: flex; align-items: center; justify-content: center; }
+.ph-art svg { width: 38px; height: 38px; fill: none; stroke: #2E3C29; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.ph-chip { display: inline-block; margin: 8px 2px 5px; background: #EDF0E9; border-radius: 100px; padding: 3px 8px; font-size: 9px; font-weight: 500; line-height: 1.3; color: #2E3C29; }
+.ph-card b { display: block; margin: 0 2px; font-size: 10.5px; font-weight: 500; line-height: 1.35; color: var(--ink); }
+.ph-sys { display: flex; gap: 6px; align-items: flex-start; margin: 10px 6px 0; font-size: 10px; line-height: 1.4; color: var(--ink-light); }
+.ph-sys svg { flex: 0 0 13px; width: 13px; height: 13px; margin-top: 1px; fill: none; stroke: #2E3C29; stroke-width: 1.3; }
 .ph-input { margin-top: 13px; background: #FFFFFF; border: 0.5px solid rgba(26,26,24,0.12); border-radius: 100px; padding: 9px 14px; font-size: 11.5px; color: #A9A69F; }
 .ph-note { font-size: 8.5px; font-weight: 300; color: var(--ink-light); text-align: center; margin: 9px 0 13px; line-height: 1.45; }
 
@@ -663,7 +672,7 @@ a[aria-label*="Porto on"] { display: inline-flex; align-items: center; min-heigh
 }
 .press-band{background:#eff2ee;border-top:1px solid #e2e7e2;border-bottom:1px solid #e2e7e2}.press-strip{max-width:1200px;margin:0 auto;padding:22px 5vw;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px 28px}.press-strip .ps-group{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:6px 20px}.press-strip span{font:500 10.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#7a8783}.press-strip a,.press-strip .ps-name{font:400 19px var(--serif);font-style:normal;color:#5b6b67;text-decoration:none;letter-spacing:-.01em;transition:color .15s}.press-strip a:hover{color:var(--ink)}.press-strip .ps-div{width:1px;height:22px;background:#cdd5cf}.press-band+.finder{border-top:0}@media(max-width:1180px){.press-strip{flex-direction:column;gap:10px}.press-strip .ps-div{display:none}}@media(max-width:760px){.press-strip{padding:18px 6vw;flex-direction:column;gap:12px}.press-strip .ps-div{display:none}.press-strip .ps-group{gap:4px 16px}.press-strip span{flex-basis:100%;text-align:center}.press-strip a,.press-strip .ps-name{font-size:16px}}
 </style>
-<link rel="stylesheet" href="/nav.css?v=20261215"><link rel="stylesheet" href="/design.css?v=20261215h"><script defer src="/menu.js?v=20261221"></script><link rel="stylesheet" href="/care.css?v=5"><script defer src="/care.js?v=4"></script></head>
+<link rel="stylesheet" href="/nav.css?v=20261215"><link rel="stylesheet" href="/design.css?v=20261215h"><script defer src="/menu.js?v=20261221"></script><link rel="stylesheet" href="/care.css?v=6"><script defer src="/care.js?v=4"></script></head>
 <body>
 
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -767,7 +776,7 @@ a[aria-label*="Porto on"] { display: inline-flex; align-items: center; min-heigh
         </div>
 
         <div class="how-visual"><div class="demo" hidden><span>Example visit</span><div><button aria-pressed="true">Message</button><button aria-pressed="false">Reply</button><button aria-pressed="false">Follow-up</button></div><p aria-live="polite">Send a description and photos of your concern.</p></div>
-          <div class="phone" role="img" aria-label="Example conversation on a phone. The patient writes, acne flare on my chin. Dr. Porto answers with a 42 second recorded video reply and a message: I reviewed your photos. This looks like inflammatory acne. I'll send a simple treatment plan and check in soon.">
+          <div class="phone" role="img" aria-label="Example conversation on a phone. The patient writes, acne flare on my chin. Dr. Porto answers with a 42 second recorded video reply, a diagnosis, a prescription sent to the pharmacy and a follow-up date, and a message: I reviewed your photos. This looks like inflammatory acne. I'll send a simple treatment plan and check in soon.">
             <div class="phone-screen">
               <div class="ph-status">
                 <span>9:41</span>
@@ -793,7 +802,13 @@ a[aria-label*="Porto on"] { display: inline-flex; align-items: center; min-heigh
                   <img class="ph-ava" src="/Dennis.webp" alt="" width="26" height="26" loading="lazy" decoding="async">
                   <span>Dr. Dennis Porto, MD</span>
                 </div>
-                <p class="ph-bubble ph-in">I reviewed your photos. This looks like inflammatory acne. I&rsquo;ll send a simple treatment plan and check in soon.</p>
+                <p class="ph-bubble ph-in">I reviewed your photos. This looks like inflammatory acne. Here&rsquo;s your plan, and I&rsquo;ll check in soon.</p>
+                <div class="ph-cards" aria-hidden="true">
+                  <div class="ph-card"><div class="ph-art" style="background:#EBEFE8"><svg viewBox="0 0 52 52"><path d="M4 29Q17 29 20 21T30 20Q34 28 48 28M4 36H48M25 11V7M15 15l-4-4M35 15l4-4"/></svg></div><span class="ph-chip">Diagnosis</span><b>Inflammatory acne</b></div>
+                  <div class="ph-card"><div class="ph-art" style="background:#F2EADF"><svg viewBox="0 0 52 52"><rect x="14" y="6" width="24" height="8" rx="2"/><path d="M16 14h20v27a5 5 0 0 1-5 5H21a5 5 0 0 1-5-5z"/><rect x="20" y="22" width="12" height="11" rx="1.5"/></svg></div><span class="ph-chip">Prescription</span><b>Tretinoin 0.025% cream</b></div>
+                  <div class="ph-card"><div class="ph-art" style="background:#F0EDDB"><svg viewBox="0 0 52 52"><rect x="9" y="12" width="34" height="31" rx="4"/><path d="M9 21h34M18 8v8M34 8v8M20 32l4 4 8-8"/></svg></div><span class="ph-chip">Follow-up</span><b>In 6 weeks</b></div>
+                </div>
+                <p class="ph-sys"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.8" y="5.2" width="12.4" height="5.6" rx="2.8" transform="rotate(-40 8 8)"/><path d="M6.2 5.9l3.6 4.2"/></svg>Tretinoin 0.025% cream was sent to your pharmacy.</p>
 
                 <div class="ph-input">Type your message&hellip;</div>
                 <p class="ph-note">Medical recommendations come only from doctor responses.</p>

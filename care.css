@@ -28,6 +28,7 @@ body a.visit:hover{background:#0b3932}
 .demo button[aria-pressed=true]{background:var(--ink);color:white}
 .demo p{font:15px/1.5 var(--sans);min-height:3em}
 .waiting :is(.ph-video,.ph-from,.ph-in),.later .ph-video{visibility:hidden}
+:is(.waiting,.later) :is(.ph-cards,.ph-sys){display:none}
 .later .ph-video{height:50px}
 @media(max-width:970px){.concerns{grid-template-columns:repeat(3,1fr)}.extras a:last-child{margin-left:0}}
 @media(max-width:760px){
@@ -49,6 +50,8 @@ body:has(.mobile-nav.open) .dock{display:none}
 .sample-tip p{font-size:15px;margin-block:12px}
 .sample-tip small{font-size:13px}
 .waiting :is(.ph-video,.ph-from,.ph-in),.later .ph-video{display:none}
+:is(.waiting,.later) :is(.ph-cards,.ph-sys){display:none}
+.ph-card{flex-basis:116px}.ph-card b{font-size:12.5px}.ph-chip{font-size:11px}.ph-sys{font-size:12px}
 .ph-body{min-height:445px}
 .ph-input{margin-top:auto;color:#52665f}
 .ph-note{font-size:12px}
