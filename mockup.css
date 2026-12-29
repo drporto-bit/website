@@ -35,3 +35,7 @@
 /* keep the phone readable as a shape when high contrast strips shadows */
 body.a11y-contrast .phone { border: 1px solid #FFFFFF !important; }
 body.a11y-contrast .phone-screen { border: 1px solid #FFFFFF !important; }
+
+/* guide pages */
+.guide-visit{margin:2.25rem 0 2.5rem;display:flex;flex-direction:column;align-items:center}
+.guide-visit .demo>div{background:#eef2ee}

@@ -27,7 +27,7 @@ phone.setAttribute('aria-label',i===1?desc:i===2?'Example conversation. Dr. Port
 let cur=1,timer=null,stopped=false,seen=false,paused=false
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 function tick(){if(!paused&&!document.hidden){cur=(cur+1)%buttons.length;show(cur)}}
-function start(){if(!timer&&!stopped&&!reduce)timer=setInterval(tick,4000)}
+function start(){if(!timer&&!stopped&&!reduce)timer=setInterval(tick,3000)}
 function stop(){clearInterval(timer);timer=null}
 buttons.forEach((b,i)=>b.onclick=()=>{stopped=true;stop();cur=i;show(i)})
 const area=phone.closest('.how-visual')||phone
