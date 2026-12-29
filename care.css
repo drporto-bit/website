@@ -97,3 +97,7 @@ details.how-step-body>summary::after{content:"";width:7px;height:7px;border-righ
 details.how-step-body[open]>summary::after{transform:rotate(225deg) translate(-2px,-1px)}
 details.how-step-body>summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
 details.how-step-body>span{display:block;margin-top:6px}
+
+.later .sample-tip.ph-after{display:block;align-self:flex-end;width:74%;margin:0 0 8px;padding:0;background:none;border-radius:0}
+.waiting .sample-tip.ph-after{display:none}
+@media(prefers-reduced-motion:no-preference){.later .sample-tip.ph-after{animation:appear .24s ease-out}}
