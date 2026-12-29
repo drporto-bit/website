@@ -24,7 +24,18 @@ reply.textContent=i===3?'Yes, please send a photo and let me know how the routin
 phone.classList.toggle('waiting',i===0);phone.classList.toggle('plan',i===2);phone.classList.toggle('later',i===3)
 phone.setAttribute('aria-label',i===1?desc:i===2?'Example conversation. Dr. Porto sends a plan: diagnosis, inflammatory acne. Prescription, tretinoin 0.025% cream, sent to the pharmacy. Follow-up in 6 weeks.':'Example conversation. '+out.textContent+(i===0?' The patient also sends a selfie pointing to a spot on her chin. Dr. Porto is typing a reply.':'')+(i===3?' '+reply.textContent:''))
 }
-buttons.forEach((b,i)=>b.onclick=()=>show(i));show(1)
+let cur=1,timer=null,stopped=false,seen=false,paused=false
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+function tick(){if(!paused&&!document.hidden){cur=(cur+1)%buttons.length;show(cur)}}
+function start(){if(!timer&&!stopped&&!reduce)timer=setInterval(tick,4000)}
+function stop(){clearInterval(timer);timer=null}
+buttons.forEach((b,i)=>b.onclick=()=>{stopped=true;stop();cur=i;show(i)})
+const area=phone.closest('.how-visual')||phone
+area.addEventListener('mouseenter',()=>paused=true);area.addEventListener('mouseleave',()=>paused=false)
+area.addEventListener('focusin',()=>paused=true);area.addEventListener('focusout',()=>paused=false)
+if(reduce||!('IntersectionObserver' in window)){show(1)}else{
+cur=0;show(0)
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){start()}else stop()}),{threshold:.4}).observe(phone)}
 }
 if($('#search')){
 const search=$('#search'),list=[...document.querySelectorAll('.post-list li')]
