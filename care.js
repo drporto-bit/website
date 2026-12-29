@@ -31,7 +31,7 @@ function start(){if(!timer&&!stopped&&!reduce)timer=setInterval(tick,4000)}
 function stop(){clearInterval(timer);timer=null}
 buttons.forEach((b,i)=>b.onclick=()=>{stopped=true;stop();cur=i;show(i)})
 const area=phone.closest('.how-visual')||phone
-area.addEventListener('mouseenter',()=>paused=true);area.addEventListener('mouseleave',()=>paused=false)
+area.addEventListener('pointerdown',()=>{stopped=true;stop()});area.addEventListener('touchstart',()=>{stopped=true;stop()},{passive:true});area.addEventListener('mouseenter',()=>paused=true);area.addEventListener('mouseleave',()=>paused=false)
 area.addEventListener('focusin',()=>paused=true);area.addEventListener('focusout',()=>paused=false)
 if(reduce||!('IntersectionObserver' in window)){show(1)}else{
 cur=0;show(0)
