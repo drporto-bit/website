@@ -121,3 +121,6 @@ details.how-step-body>span{display:block;margin-top:6px}
 body.a11y-contrast .hn{background:#fff;border:1px solid #000}
 @media(max-width:1000px) and (min-width:761px){.hero-notes{top:61%}.hn-2{display:none}}
 @media(max-width:760px){.spread figure{margin-top:46px}.hero-notes{left:auto;right:10px;top:0;transform:translateY(-34%);width:min(262px,76%)}.hn-2{display:none}}
+
+/* condition photo prompt */
+.lens-prompt{margin:-14px 0 26px;padding:12px 14px;border-radius:12px;background:#eef2ee;font-size:15px;line-height:1.45;color:#1d3a35}.lens-prompt a{font-weight:600;white-space:nowrap}
