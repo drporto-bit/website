@@ -6,7 +6,7 @@
   document.body.appendChild(d);
   var img=d.querySelector('img'),cap=d.querySelector('figcaption'),set=[],i=0;
   function show(k){i=(k+set.length)%set.length;var a=set[i],t=a.querySelector('img'),fc=a.parentNode.querySelector('figcaption');
-    img.src=a.getAttribute('href');img.alt=t.alt;cap.innerHTML=(fc?fc.innerHTML:'')+' <span style="color:#6a7a76">AI-generated illustration, not a real patient. www.skincare.md</span>';
+    img.src=a.getAttribute('href');img.alt=t.alt;cap.innerHTML=(fc?fc.innerHTML:'');
     var multi=set.length>1;d.querySelector('.lb-p').hidden=!multi;d.querySelector('.lb-n').hidden=!multi;}
   links.forEach(function(a){a.addEventListener('click',function(e){
     if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();
